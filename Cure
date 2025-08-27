@@ -1,0 +1,115 @@
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Search } from "lucide-react";
+import { motion } from "framer-motion";
+
+export default function Home() {
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-800">
+      {/* Header */}
+      <header className="bg-white shadow-sm sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+          <motion.h1
+            className="text-2xl font-bold text-teal-700"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+          >
+            Cura
+          </motion.h1>
+          <nav className="space-x-6 hidden md:flex">
+            <a href="#products" className="hover:text-teal-600">المنتجات</a>
+            <a href="#about" className="hover:text-teal-600">عنّا</a>
+            <a href="#contact" className="hover:text-teal-600">تواصل معنا</a>
+          </nav>
+          <Button className="bg-teal-600 hover:bg-teal-700 text-white rounded-2xl px-6">تسجيل الدخول</Button>
+        </div>
+      </header>
+
+      {/* Hero Section */}
+      <section className="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-10 items-center">
+        <motion.div
+          initial={{ opacity: 0, x: -40 }}
+          animate={{ opacity: 1, x: 0 }}
+        >
+          <h2 className="text-4xl font-bold text-gray-800 leading-tight">
+            مستلزمات طبية موثوقة من <span className="text-teal-600">Cura</span>
+          </h2>
+          <p className="mt-4 text-lg text-gray-600">
+            نوفر لك أحدث الأجهزة والمستلزمات الطبية بجودة عالية وأسعار مناسبة.
+          </p>
+          <div className="mt-6 flex gap-2">
+            <Input placeholder="ابحث عن منتج..." className="rounded-2xl" />
+            <Button className="bg-teal-600 hover:bg-teal-700 text-white rounded-2xl">
+              <Search size={18} />
+            </Button>
+          </div>
+        </motion.div>
+        <motion.img
+          src="https://cdn-icons-png.flaticon.com/512/2966/2966487.png"
+          alt="Medical supplies"
+          className="w-80 mx-auto"
+          initial={{ opacity: 0, x: 40 }}
+          animate={{ opacity: 1, x: 0 }}
+        />
+      </section>
+
+      {/* Products */}
+      <section id="products" className="bg-white py-16">
+        <div className="max-w-7xl mx-auto px-6">
+          <h3 className="text-3xl font-bold text-gray-800 mb-10 text-center">منتجاتنا</h3>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[1, 2, 3].map((item) => (
+              <Card key={item} className="rounded-2xl shadow-md hover:shadow-lg transition">
+                <CardContent className="p-6 text-center">
+                  <img
+                    src="https://cdn-icons-png.flaticon.com/512/2966/2966487.png"
+                    alt="Product"
+                    className="w-24 mx-auto mb-4"
+                  />
+                  <h4 className="font-semibold text-lg">منتج طبي {item}</h4>
+                  <p className="text-gray-600 text-sm mt-2">وصف قصير للمنتج يوضح جودته.</p>
+                  <Button className="mt-4 bg-teal-600 text-white rounded-2xl">اطلب الآن</Button>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About */}
+      <section id="about" className="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-10 items-center">
+        <motion.img
+          src="https://cdn-icons-png.flaticon.com/512/2966/2966427.png"
+          alt="About Cura"
+          className="w-80 mx-auto"
+          initial={{ opacity: 0, x: -40 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5 }}
+        />
+        <div>
+          <h3 className="text-3xl font-bold text-gray-800 mb-4">عن Cura</h3>
+          <p className="text-gray-600 leading-relaxed">
+            نحن في Cura ملتزمون بتوفير أفضل المستلزمات الطبية التي تساعدك على تقديم رعاية صحية أفضل. هدفنا هو أن نكون شريكك الموثوق في عالم الطب.
+          </p>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="bg-white py-16">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <h3 className="text-3xl font-bold text-gray-800 mb-6">تواصل معنا</h3>
+          <p className="text-gray-600 mb-6">
+            لأي استفسارات أو طلبات خاصة، تواصل معنا عبر البريد الإلكتروني أو الهاتف.
+          </p>
+          <Button className="bg-teal-600 text-white rounded-2xl px-6">أرسل رسالة</Button>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-gray-100 py-6 text-center text-gray-600">
+        © 2025 Cura. جميع الحقوق محفوظة.
+      </footer>
+    </div>
+  );
+}
